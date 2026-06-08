@@ -1,0 +1,128 @@
+﻿@{
+    ViewData["Title"] = "Payroll Run";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header">
+            <h3>Payroll Run Module</h3>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-3">
+                    <label class="form-label">Month</label>
+
+                    <select id="month" class="form-select">
+                        <option value="1">January</option>
+                        <option value="2">February</option>
+                        <option value="3">March</option>
+                        <option value="4">April</option>
+                        <option value="5">May</option>
+                        <option value="6">June</option>
+                        <option value="7">July</option>
+                        <option value="8">August</option>
+                        <option value="9">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Year</label>
+
+                    <input type="number"
+                           id="year"
+                           class="form-control"
+                           value="2026" />
+                </div>
+
+                <div class="col-md-3">
+                    <label>&nbsp;</label>
+
+                    <div class="d-flex gap-2">
+
+                        <button id="btnRunPayroll"
+                                class="btn btn-primary"
+                                onclick="runPayroll()">
+                            Run Payroll
+                        </button>
+
+                        <button class="btn btn-success"
+                                onclick="viewPayroll()">
+                            View Payroll
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div id="message"></div>
+
+            <table class="table table-bordered table-striped">
+
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Basic Salary</th>
+                        <th>Present</th>
+                        <th>Gross</th>
+                        <th>PF</th>
+                        <th>Tax</th>
+                        <th>Net Pay</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tblPayroll">
+                </tbody>
+
+            </table>
+
+            <div class="modal fade"
+                 id="payslipModal"
+                 tabindex="-1">
+
+                <div class="modal-dialog">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <h5 class="modal-title">
+                                Employee Payslip
+                            </h5>
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal">
+                            </button>
+                        </div>
+
+                        <div class="modal-body"
+                             id="payslipContent">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <script src="~/js/payroll.js"></script>
+}
